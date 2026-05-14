@@ -104,12 +104,15 @@ export const productController = async (
 else if (method === "DELETE" && id !== null) {
 
   const products = readProduct();
+  // console.log(products);
 
   const index = products.findIndex(
     (p: idofProduct) => p.id === Number(id)
   );
-
+   
   if (index < 0) {
+    // console.log(products[index]);
+    console.log(index);
 
     res.writeHead(404, {
       "content-type": "application/json",
@@ -125,10 +128,12 @@ else if (method === "DELETE" && id !== null) {
     return;
   }
 
+   console.log("out of if ",index);
+
   // const deletedProduct = products.splice(index, 1);
   products.splice(index, 1);
 
-  // insertProduct(products);
+  insertProduct(products);
 
   res.writeHead(200, {
     "content-type": "application/json",
